@@ -72,6 +72,12 @@
       "definition": "Data Privacy refers to your right to control who can see, store, and use information about you. Anything you type into an AI chatbot leaves your device and is processed on a tech company's servers, often in another country. This makes the information no longer private in the way a note on your own computer is. Generally speaking, sensitive data such as health or employee records should not be shared with free, publicly available AI systems."
     },
     {
+      "id": "data-sovereignty",
+      "name": "Data Sovereignty",
+      "group": "societal",
+      "definition": "Data sovereignty is the principle that data is subject to the laws and oversight of the country where it's collected or stored. This matters for data privacy because those laws determine who can access, use, and share digital information about you, and whether a government or company can be legally compelled to hand it over."
+    },
+    {
       "id": "feedback-loop",
       "name": "Feedback Loop",
       "group": "human",
@@ -181,6 +187,7 @@
     ["cognitive-surrender", "hallucination"],
     ["cognitive-surrender", "information-literacy"],
     ["cognitive-surrender", "large-language-model"],
+    ["data-privacy", "data-sovereignty"],
     ["feedback-loop", "llm-sycophancy"],
     ["gpt", "large-language-model"],
     ["gpt", "transformers"],

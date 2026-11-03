@@ -115,9 +115,17 @@ Cognitive Surrender refers to an uncritical reliance on large language models—
 
 - id: `data-privacy`
 - group: `societal`
-- connects: `chatbot`
+- connects: `chatbot`, `data-sovereignty`
 
 Data Privacy refers to your right to control who can see, store, and use information about you. Anything you type into an AI chatbot leaves your device and is processed on a tech company's servers, often in another country. This makes the information no longer private in the way a note on your own computer is. Generally speaking, sensitive data such as health or employee records should not be shared with free, publicly available AI systems.
+
+### Data Sovereignty
+
+- id: `data-sovereignty`
+- group: `societal`
+- connects: `data-privacy`
+
+Data sovereignty is the principle that data is subject to the laws and oversight of the country where it's collected or stored. This matters for data privacy because those laws determine who can access, use, and share digital information about you, and whether a government or company can be legally compelled to hand it over.
 
 ### Feedback Loop
 
