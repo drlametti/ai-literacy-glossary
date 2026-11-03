@@ -115,15 +115,23 @@ Cognitive Surrender refers to an uncritical reliance on large language models—
 
 - id: `data-privacy`
 - group: `societal`
-- connects: `chatbot`, `data-sovereignty`
+- connects: `chatbot`, `data-residency`, `data-sovereignty`
 
 Data Privacy refers to your right to control who can see, store, and use information about you. Anything you type into an AI chatbot leaves your device and is processed on a tech company's servers, often in another country. This makes the information no longer private in the way a note on your own computer is. Generally speaking, sensitive data such as health or employee records should not be shared with free, publicly available AI systems.
+
+### Data Residency
+
+- id: `data-residency`
+- group: `societal`
+- connects: `data-privacy`, `data-sovereignty`
+
+Data residency refers to the physical location where data is stored. Although data residency is a component of both data privacy and sovereignty, storing data in Canada does not guarantee Canadian sovereignty over that data. For example, under the CLOUD Act, passed by the US Congress in 2018, US authorities can use a warrant or court order to require a US company to hand over data it holds, regardless of where in the world that data is stored.
 
 ### Data Sovereignty
 
 - id: `data-sovereignty`
 - group: `societal`
-- connects: `data-privacy`
+- connects: `data-privacy`, `data-residency`
 
 Data sovereignty is the idea that data is governed by the laws of the country where it's collected or stored. Data sovereignty matters for data privacy because the laws that govern data determine who can access, use, and share digital information about you, and whether a government or company can be forced to hand over your information.
 

@@ -72,6 +72,12 @@
       "definition": "Data Privacy refers to your right to control who can see, store, and use information about you. Anything you type into an AI chatbot leaves your device and is processed on a tech company's servers, often in another country. This makes the information no longer private in the way a note on your own computer is. Generally speaking, sensitive data such as health or employee records should not be shared with free, publicly available AI systems."
     },
     {
+      "id": "data-residency",
+      "name": "Data Residency",
+      "group": "societal",
+      "definition": "Data residency refers to the physical location where data is stored. Although data residency is a component of both data privacy and sovereignty, storing data in Canada does not guarantee Canadian sovereignty over that data. For example, under the CLOUD Act, passed by the US Congress in 2018, US authorities can use a warrant or court order to require a US company to hand over data it holds, regardless of where in the world that data is stored."
+    },
+    {
       "id": "data-sovereignty",
       "name": "Data Sovereignty",
       "group": "societal",
@@ -187,7 +193,9 @@
     ["cognitive-surrender", "hallucination"],
     ["cognitive-surrender", "information-literacy"],
     ["cognitive-surrender", "large-language-model"],
+    ["data-privacy", "data-residency"],
     ["data-privacy", "data-sovereignty"],
+    ["data-residency", "data-sovereignty"],
     ["feedback-loop", "llm-sycophancy"],
     ["gpt", "large-language-model"],
     ["gpt", "transformers"],
