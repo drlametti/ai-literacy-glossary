@@ -125,7 +125,7 @@ Data Privacy refers to your right to control who can see, store, and use informa
 - group: `societal`
 - connects: `data-privacy`
 
-Data sovereignty is the principle that data is subject to the laws and oversight of the country where it's collected or stored. This matters for data privacy because those laws determine who can access, use, and share digital information about you, and whether a government or company can be legally compelled to hand it over.
+Data sovereignty is the idea that data is governed by the laws of the country where it's collected or stored. Data sovereignty matters for data privacy because the laws that govern data determine who can access, use, and share digital information about you, and whether a government or company can be forced to hand over your information.
 
 ### Feedback Loop
 
