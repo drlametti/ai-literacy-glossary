@@ -137,6 +137,7 @@ Data Privacy refers to your right to control who can see, store, and use informa
 - id: `data-residency`
 - group: `societal`
 - connects: `data-centre`, `data-privacy`, `data-sovereignty`
+- source: [CLOUD Act](https://en.wikipedia.org/wiki/CLOUD_Act) — Wikipedia
 
 Data residency refers to the physical location where data is stored. Although data residency is a component of both data privacy and data sovereignty, storing data in Canada does not guarantee Canadian sovereignty over that data. For example, under the CLOUD Act, passed by the US Congress in 2018, US authorities can use a warrant or court order to require a US company to hand over data it holds, regardless of where in the world that data is stored.
 
