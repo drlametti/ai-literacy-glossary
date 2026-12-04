@@ -16,6 +16,7 @@
   var elChip = document.getElementById("detail-chip");
   var elGroup = document.getElementById("detail-group");
   var elDefinition = document.getElementById("detail-definition");
+  var elSource = document.getElementById("detail-source");
   var elConnected = document.getElementById("detail-connected");
   var elClose = document.getElementById("close-panel");
   var elLayout = document.querySelector(".layout");
@@ -302,6 +303,21 @@
 
         var dd = document.createElement("dd");
         dd.textContent = t.definition;
+        if (t.source && t.source.url) {
+          var cite = document.createElement("span");
+          cite.className = "source";
+          cite.appendChild(document.createTextNode("Key source: "));
+          var link = document.createElement("a");
+          link.href = t.source.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = t.source.title || t.source.url;
+          cite.appendChild(link);
+          if (t.source.publisher) {
+            cite.appendChild(document.createTextNode(". " + t.source.publisher));
+          }
+          dd.appendChild(cite);
+        }
 
         elAllTerms.appendChild(dt);
         elAllTerms.appendChild(dd);
@@ -577,6 +593,7 @@
     elChip.style.background = groupColor(term.group);
     elGroup.textContent = groupLabel(term.group);
     elDefinition.innerHTML = linkifyDefinition(term);
+    renderSource(term);
 
     elConnected.innerHTML = "";
     var list = neighbours[term.id] || [];
@@ -598,6 +615,27 @@
 
     elPanel.hidden = false;
     elLayout.classList.remove("no-panel");
+  }
+
+  // The reference the term came from, if the glossary gives one.
+  function renderSource(term) {
+    elSource.textContent = "";
+    var src = term.source;
+    if (!src || !src.url) {
+      elSource.hidden = true;
+      return;
+    }
+    elSource.appendChild(document.createTextNode("Key source: "));
+    var a = document.createElement("a");
+    a.href = src.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = src.title || src.url;
+    elSource.appendChild(a);
+    if (src.publisher) {
+      elSource.appendChild(document.createTextNode(". " + src.publisher));
+    }
+    elSource.hidden = false;
   }
 
   function clearSelection() {

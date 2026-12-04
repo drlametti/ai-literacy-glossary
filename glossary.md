@@ -52,6 +52,7 @@ AI Bias is when large language models or AI systems produce responses that treat
 - id: `ai-energy-use`
 - group: `societal`
 - connects: `chain-of-thought`, `chatbot`, `data-centre`, `prompt`
+- source: [We did the math on AI's energy footprint](https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/) — MIT Technology Review
 
 Running AI systems consumes electricity. A single chatbot prompt uses a relatively small amount of energy, like running a microwave for 8 seconds. But Chain of Thought reasoning requests, long back-and-forth conversations, and image or video generation use significantly more energy than standard digital tools.
 
@@ -84,6 +85,7 @@ Artificial Intelligence (AI) is any computer program that mimics some aspect of 
 - id: `chain-of-thought`
 - group: `technical`
 - connects: `ai-agent`, `ai-energy-use`, `anthropomorphism`, `large-language-model`
+- source: [Chain-of-thought prompting elicits reasoning in large language models](https://arxiv.org/abs/2201.11903) — arXiv
 
 Chain of thought (CoT) is a process by which large language models solve problems by breaking them down into steps and generating answers (so-called "thoughts") for each step. These intermediate answers provide context that tends to improve the model's final answer. Chain of thought started as a prompting method, but now many large language models are trained to generate answers using chains of thought without an explicit instruction to do so. Note: the term "chain of thought" is anthropomorphic; the "thoughts" are not thoughts in a human sense—they are text completions that do not necessarily reflect how the model produced an answer.
 
@@ -92,6 +94,7 @@ Chain of thought (CoT) is a process by which large language models solve problem
 - id: `chatbot`
 - group: `technical`
 - connects: `ai-energy-use`, `ai-psychosis`, `data-privacy`, `feedback-loop`, `large-language-model`, `prompt`
+- source: [ELIZA](https://en.wikipedia.org/wiki/ELIZA) — Wikipedia
 
 Chatbots are software systems that exchange natural language messages with users in conversational turns. Early chatbots like Eliza produced preprogrammed or rule-based responses. Since the release of ChatGPT in 2022, many chatbots use large language models to produce responses on the fly.
 
@@ -100,6 +103,7 @@ Chatbots are software systems that exchange natural language messages with users
 - id: `cognitive-debt`
 - group: `human`
 - connects: `cognitive-surrender`, `large-language-model`
+- source: [Your brain on ChatGPT](https://www.media.mit.edu/publications/your-brain-on-chatgpt/) — MIT Media Lab
 
 Cognitive Debt refers to deficits in learning, memory, and decision-making resulting from excessive use of large language models. For example, studies have shown that students who write essays with ChatGPT remember little of what they wrote.
 
@@ -108,6 +112,7 @@ Cognitive Debt refers to deficits in learning, memory, and decision-making resul
 - id: `cognitive-surrender`
 - group: `human`
 - connects: `cognitive-debt`, `hallucination`, `information-literacy`, `large-language-model`
+- source: [How AI is reshaping human reasoning and the rise of cognitive surrender](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646) — SSRN
 
 Cognitive Surrender refers to an uncritical reliance on large language models—in particular, accepting their output as fact without reviewing or critiquing it. Cognitive surrender may result in cognitive debt.
 
@@ -252,5 +257,6 @@ Reinforcement learning is a machine learning method in which an AI system learns
 - id: `transformers`
 - group: `technical`
 - connects: `gpt`, `large-language-model`, `neural-network`
+- source: [Attention is all you need](https://arxiv.org/abs/1706.03762) — arXiv
 
 Transformers are the type of neural network that large language models are built from. Transformers excel at keeping track of context in language—for example, the plot and characters of a story. This allows them to produce long paragraphs of contextually correct language.

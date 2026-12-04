@@ -95,7 +95,7 @@ def parse_markdown(text):
         body = []
         reading_fields = True
         for line in lines[1:]:
-            match = re.match(r"^\s*[-*]\s*(id|group|connects)\s*:(.*)$", line, re.I)
+            match = re.match(r"^\s*[-*]\s*(id|group|connects|source)\s*:(.*)$", line, re.I)
             if reading_fields and match:
                 fields[match.group(1).lower()] = match.group(2)
                 continue
@@ -109,12 +109,26 @@ def parse_markdown(text):
         definition = re.sub(r"\s{2,}", " ", definition).strip()
 
         term_id = clean(fields.get("id", ""))
-        terms.append({
-            "id": term_id,
-            "name": name,
-            "group": clean(fields.get("group", "")),
-            "definition": definition,
-        })
+        term = collections.OrderedDict([
+            ("id", term_id),
+            ("name", name),
+            ("group", clean(fields.get("group", ""))),
+            ("definition", definition),
+        ])
+
+        # - source: [Title](url) — Publisher     (publisher optional)
+        raw_source = fields.get("source", "").strip()
+        if raw_source:
+            m = re.match(r"^\[(.+?)\]\((\S+?)\)\s*(?:[\u2014-]\s*(.*))?$", raw_source)
+            if m:
+                src = collections.OrderedDict([("title", m.group(1).strip()),
+                                               ("url", m.group(2).strip())])
+                if m.group(3) and m.group(3).strip():
+                    src["publisher"] = m.group(3).strip()
+                term["source"] = src
+            else:
+                term["source"] = {"_malformed": raw_source}
+        terms.append(term)
 
         for other in fields.get("connects", "").split(","):
             other = clean(other)
@@ -146,6 +160,15 @@ def validate(data):
             errors.append('Term "%s" has no name.' % where)
         if not term["definition"]:
             errors.append('Term "%s" has no definition.' % where)
+        src = term.get("source")
+        if src is not None:
+            if "_malformed" in src:
+                errors.append('Term "%s": source must look like '
+                              "[Title](https://example.com) - Publisher, got: %s"
+                              % (where, src["_malformed"]))
+            elif not src["url"].startswith(("http://", "https://")):
+                errors.append('Term "%s": source url must start with http:// or '
+                              "https://" % where)
         if term["group"] not in data["groups"]:
             errors.append('Term "%s" has group "%s", which is not in the Groups '
                           "table." % (where, term["group"]))
@@ -200,8 +223,14 @@ def dump_markdown(data):
         parts.append("\n### %s\n\n" % term["name"])
         parts.append("- id: `%s`\n" % term["id"])
         parts.append("- group: `%s`\n" % term["group"])
-        parts.append("- connects: %s\n\n" % (connects or "_none_"))
-        parts.append("%s\n" % term["definition"])
+        parts.append("- connects: %s\n" % (connects or "_none_"))
+        src = term.get("source")
+        if src and "url" in src:
+            line = "[%s](%s)" % (src["title"], src["url"])
+            if src.get("publisher"):
+                line += " \u2014 " + src["publisher"]
+            parts.append("- source: %s\n" % line)
+        parts.append("\n%s\n" % term["definition"])
     return "".join(parts)
 
 
@@ -234,7 +263,15 @@ def render_terms_html(data):
             % (esc(term["id"]), esc(term["name"]),
                esc(group.get("label", term["group"])))
         )
-        out.append("      <dd>%s</dd>\n" % esc(term["definition"]))
+        src = term.get("source")
+        if src and "url" in src:
+            cite = ('<span class="source">Key source: <a href="%s" target="_blank" '
+                    'rel="noopener">%s</a>%s</span>'
+                    % (esc(src["url"]), esc(src["title"]),
+                       (". " + esc(src["publisher"])) if src.get("publisher") else ""))
+            out.append("      <dd>%s <%s</dd>\n" % (esc(term["definition"]), cite[1:]))
+        else:
+            out.append("      <dd>%s</dd>\n" % esc(term["definition"]))
     out.append("    ")
     return "".join(out)
 

@@ -21,7 +21,12 @@
       "id": "ai-energy-use",
       "name": "AI Energy Use",
       "group": "societal",
-      "definition": "Running AI systems consumes electricity. A single chatbot prompt uses a relatively small amount of energy, like running a microwave for 8 seconds. But Chain of Thought reasoning requests, long back-and-forth conversations, and image or video generation use significantly more energy than standard digital tools."
+      "definition": "Running AI systems consumes electricity. A single chatbot prompt uses a relatively small amount of energy, like running a microwave for 8 seconds. But Chain of Thought reasoning requests, long back-and-forth conversations, and image or video generation use significantly more energy than standard digital tools.",
+      "source": {
+        "title": "We did the math on AI's energy footprint",
+        "url": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+        "publisher": "MIT Technology Review"
+      }
     },
     {
       "id": "ai-psychosis",
@@ -45,25 +50,45 @@
       "id": "chain-of-thought",
       "name": "Chain of Thought",
       "group": "technical",
-      "definition": "Chain of thought (CoT) is a process by which large language models solve problems by breaking them down into steps and generating answers (so-called \"thoughts\") for each step. These intermediate answers provide context that tends to improve the model's final answer. Chain of thought started as a prompting method, but now many large language models are trained to generate answers using chains of thought without an explicit instruction to do so. Note: the term \"chain of thought\" is anthropomorphic; the \"thoughts\" are not thoughts in a human sense—they are text completions that do not necessarily reflect how the model produced an answer."
+      "definition": "Chain of thought (CoT) is a process by which large language models solve problems by breaking them down into steps and generating answers (so-called \"thoughts\") for each step. These intermediate answers provide context that tends to improve the model's final answer. Chain of thought started as a prompting method, but now many large language models are trained to generate answers using chains of thought without an explicit instruction to do so. Note: the term \"chain of thought\" is anthropomorphic; the \"thoughts\" are not thoughts in a human sense—they are text completions that do not necessarily reflect how the model produced an answer.",
+      "source": {
+        "title": "Chain-of-thought prompting elicits reasoning in large language models",
+        "url": "https://arxiv.org/abs/2201.11903",
+        "publisher": "arXiv"
+      }
     },
     {
       "id": "chatbot",
       "name": "Chatbot",
       "group": "technical",
-      "definition": "Chatbots are software systems that exchange natural language messages with users in conversational turns. Early chatbots like Eliza produced preprogrammed or rule-based responses. Since the release of ChatGPT in 2022, many chatbots use large language models to produce responses on the fly."
+      "definition": "Chatbots are software systems that exchange natural language messages with users in conversational turns. Early chatbots like Eliza produced preprogrammed or rule-based responses. Since the release of ChatGPT in 2022, many chatbots use large language models to produce responses on the fly.",
+      "source": {
+        "title": "ELIZA",
+        "url": "https://en.wikipedia.org/wiki/ELIZA",
+        "publisher": "Wikipedia"
+      }
     },
     {
       "id": "cognitive-debt",
       "name": "Cognitive Debt",
       "group": "human",
-      "definition": "Cognitive Debt refers to deficits in learning, memory, and decision-making resulting from excessive use of large language models. For example, studies have shown that students who write essays with ChatGPT remember little of what they wrote."
+      "definition": "Cognitive Debt refers to deficits in learning, memory, and decision-making resulting from excessive use of large language models. For example, studies have shown that students who write essays with ChatGPT remember little of what they wrote.",
+      "source": {
+        "title": "Your brain on ChatGPT",
+        "url": "https://www.media.mit.edu/publications/your-brain-on-chatgpt/",
+        "publisher": "MIT Media Lab"
+      }
     },
     {
       "id": "cognitive-surrender",
       "name": "Cognitive Surrender",
       "group": "human",
-      "definition": "Cognitive Surrender refers to an uncritical reliance on large language models—in particular, accepting their output as fact without reviewing or critiquing it. Cognitive surrender may result in cognitive debt."
+      "definition": "Cognitive Surrender refers to an uncritical reliance on large language models—in particular, accepting their output as fact without reviewing or critiquing it. Cognitive surrender may result in cognitive debt.",
+      "source": {
+        "title": "How AI is reshaping human reasoning and the rise of cognitive surrender",
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646",
+        "publisher": "SSRN"
+      }
     },
     {
       "id": "data-centre",
@@ -171,7 +196,12 @@
       "id": "transformers",
       "name": "Transformers",
       "group": "technical",
-      "definition": "Transformers are the type of neural network that large language models are built from. Transformers excel at keeping track of context in language—for example, the plot and characters of a story. This allows them to produce long paragraphs of contextually correct language."
+      "definition": "Transformers are the type of neural network that large language models are built from. Transformers excel at keeping track of context in language—for example, the plot and characters of a story. This allows them to produce long paragraphs of contextually correct language.",
+      "source": {
+        "title": "Attention is all you need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "publisher": "arXiv"
+      }
     }
   ],
   "links": [
