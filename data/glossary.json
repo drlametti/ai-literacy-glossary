@@ -66,6 +66,12 @@
       "definition": "Cognitive Surrender refers to an uncritical reliance on large language models—in particular, accepting their output as fact without reviewing or critiquing it. Cognitive surrender may result in cognitive debt."
     },
     {
+      "id": "data-centre",
+      "name": "Data Centre",
+      "group": "societal",
+      "definition": "A data centre is a large building filled with computers that store data and run software, including AI systems. Most AI energy use happens in data centres: training and running AI models takes an enormous amount of computing, which consumes electricity, and the computers also need large amounts of water for cooling. Where a data centre is located determines which country's laws apply to the data inside it, which is why it matters for both data residency and data sovereignty."
+    },
+    {
       "id": "data-privacy",
       "name": "Data Privacy",
       "group": "societal",
@@ -176,6 +182,7 @@
     ["ai-bias", "machine-learning"],
     ["ai-energy-use", "chain-of-thought"],
     ["ai-energy-use", "chatbot"],
+    ["ai-energy-use", "data-centre"],
     ["ai-energy-use", "prompt"],
     ["ai-psychosis", "anthropomorphism"],
     ["ai-psychosis", "chatbot"],
@@ -198,6 +205,8 @@
     ["cognitive-surrender", "hallucination"],
     ["cognitive-surrender", "information-literacy"],
     ["cognitive-surrender", "large-language-model"],
+    ["data-centre", "data-residency"],
+    ["data-centre", "data-sovereignty"],
     ["data-privacy", "data-residency"],
     ["data-privacy", "data-sovereignty"],
     ["data-residency", "data-sovereignty"],

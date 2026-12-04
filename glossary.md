@@ -51,7 +51,7 @@ AI Bias is when large language models or AI systems produce responses that treat
 
 - id: `ai-energy-use`
 - group: `societal`
-- connects: `chain-of-thought`, `chatbot`, `prompt`
+- connects: `chain-of-thought`, `chatbot`, `data-centre`, `prompt`
 
 Running AI systems consumes electricity. A single chatbot prompt uses a relatively small amount of energy, like running a microwave for 8 seconds. But Chain of Thought reasoning requests, long back-and-forth conversations, and image or video generation use significantly more energy than standard digital tools.
 
@@ -111,6 +111,14 @@ Cognitive Debt refers to deficits in learning, memory, and decision-making resul
 
 Cognitive Surrender refers to an uncritical reliance on large language models—in particular, accepting their output as fact without reviewing or critiquing it. Cognitive surrender may result in cognitive debt.
 
+### Data Centre
+
+- id: `data-centre`
+- group: `societal`
+- connects: `ai-energy-use`, `data-residency`, `data-sovereignty`
+
+A data centre is a large building filled with computers that store data and run software, including AI systems. Most AI energy use happens in data centres: training and running AI models takes an enormous amount of computing, which consumes electricity, and the computers also need large amounts of water for cooling. Where a data centre is located determines which country's laws apply to the data inside it, which is why it matters for both data residency and data sovereignty.
+
 ### Data Privacy
 
 - id: `data-privacy`
@@ -123,7 +131,7 @@ Data Privacy refers to your right to control who can see, store, and use informa
 
 - id: `data-residency`
 - group: `societal`
-- connects: `data-privacy`, `data-sovereignty`
+- connects: `data-centre`, `data-privacy`, `data-sovereignty`
 
 Data residency refers to the physical location where data is stored. Although data residency is a component of both data privacy and data sovereignty, storing data in Canada does not guarantee Canadian sovereignty over that data. For example, under the CLOUD Act, passed by the US Congress in 2018, US authorities can use a warrant or court order to require a US company to hand over data it holds, regardless of where in the world that data is stored.
 
@@ -131,7 +139,7 @@ Data residency refers to the physical location where data is stored. Although da
 
 - id: `data-sovereignty`
 - group: `societal`
-- connects: `data-privacy`, `data-residency`
+- connects: `data-centre`, `data-privacy`, `data-residency`
 
 Data sovereignty is the idea that data is governed by the laws of the country where it's collected or stored. Data sovereignty matters for data privacy because the laws that govern data determine who can access, use, and share digital information about you, and whether a government or company can be forced to hand over your information.
 
