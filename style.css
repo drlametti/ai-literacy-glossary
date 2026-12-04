@@ -191,6 +191,13 @@ button:hover { border-color: var(--fg-muted); }
 .search-results button:hover,
 .search-results button[aria-selected="true"] { background: var(--accent-bg); }
 
+.match-hint {
+  float: right;
+  margin-left: 0.75rem;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+}
+
 .search-results .no-match {
   padding: 0.4rem 0.6rem;
   color: var(--fg-muted);

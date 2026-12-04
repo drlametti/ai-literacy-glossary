@@ -51,7 +51,7 @@ AI Bias is when large language models or AI systems produce responses that treat
 
 - id: `ai-energy-use`
 - group: `societal`
-- connects: `chain-of-thought`, `chatbot`
+- connects: `chain-of-thought`, `chatbot`, `prompt`
 
 Running AI systems consumes electricity. A single chatbot prompt uses a relatively small amount of energy, like running a microwave for 8 seconds. But Chain of Thought reasoning requests, long back-and-forth conversations, and image or video generation use significantly more energy than standard digital tools.
 
@@ -75,7 +75,7 @@ Anthropomorphism is the tendency to attribute human characteristics—thoughts, 
 
 - id: `artificial-intelligence`
 - group: `technical`
-- connects: `large-language-model`, `machine-learning`
+- connects: `gpt`, `large-language-model`, `machine-learning`
 
 Artificial Intelligence (AI) is any computer program that mimics some aspect of intelligent human behaviour. Self-driving cars, computer chess programs, and large language models like GPT are all examples of AI systems. Many AI systems are built using machine learning.
 
@@ -147,7 +147,7 @@ In the context of human-AI interaction, a feedback loop can occur when a chatbot
 
 - id: `gpt`
 - group: `technical`
-- connects: `large-language-model`, `transformers`
+- connects: `artificial-intelligence`, `large-language-model`, `transformers`
 
 GPT stands for Generative Pre-trained Transformer—it generates text, it was pre-trained on a huge amount of text from the internet, and it is built on a design called a transformer. ChatGPT is a user interface that allows people to interact with OpenAI's latest GPT-based AI language model.
 
@@ -219,7 +219,7 @@ Probabilistic versus Deterministic: Unlike a calculator, which always produces p
 
 - id: `prompt`
 - group: `technical`
-- connects: `large-language-model`
+- connects: `ai-energy-use`, `large-language-model`
 
 Prompt refers to the spoken or written command you give a large language model or AI system to get a response.
 

@@ -37,6 +37,7 @@
   var selectedId = null;
   var hoverId = null;
   var searchQuery = "";
+  var MIN_DEFINITION_QUERY = 3;   // below this, search term names only
   var searchMatches = [];
   var activeResult = -1;
   var linkPattern = null;   // RegExp for in-definition term links
@@ -620,6 +621,17 @@
 
   /* ---- search -------------------------------------------------------- */
 
+  // How well a term matches, lowest first: 0 the name starts with the query,
+  // 1 the name contains it, 2 only the definition does. null means no match.
+  function rank(term, q, searchDefinitions) {
+    var name = term.name.toLowerCase();
+    var at = name.indexOf(q);
+    if (at === 0) return 0;
+    if (at > 0) return 1;
+    if (searchDefinitions && term.definition.toLowerCase().indexOf(q) !== -1) return 2;
+    return null;
+  }
+
   function runSearch(query) {
     searchQuery = query.trim();
     if (!searchQuery) {
@@ -629,20 +641,24 @@
       return;
     }
     var q = searchQuery.toLowerCase();
+    // Short queries stay name-only: while you are typing the first letters of
+    // a term, matching every definition containing "d" is just noise.
+    var searchDefinitions = q.length >= MIN_DEFINITION_QUERY;
+
     searchMatches = terms.filter(function (t) {
-      return t.name.toLowerCase().indexOf(q) !== -1;
+      return rank(t, q, searchDefinitions) !== null;
     }).sort(function (a, b) {
-      // Prefix matches first, then alphabetical.
-      var ap = a.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
-      var bp = b.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
-      if (ap !== bp) return ap - bp;
+      // Name matches before definition-only matches; alphabetical within each.
+      var ar = rank(a, q, searchDefinitions);
+      var br = rank(b, q, searchDefinitions);
+      if (ar !== br) return ar - br;
       return a.name.localeCompare(b.name);
     });
-    showResults();
+    showResults(searchDefinitions);
     refreshVisual();
   }
 
-  function showResults() {
+  function showResults(searchDefinitions) {
     elResults.innerHTML = "";
     activeResult = -1;
 
@@ -661,6 +677,13 @@
         btn.setAttribute("aria-selected", "false");
         btn.dataset.id = t.id;
         btn.textContent = t.name;
+        // Say why a term with no name match is in the list.
+        if (rank(t, searchQuery.toLowerCase(), searchDefinitions) === 2) {
+          var hint = document.createElement("span");
+          hint.className = "match-hint";
+          hint.textContent = "in definition";
+          btn.appendChild(hint);
+        }
         li.appendChild(btn);
         elResults.appendChild(li);
       });
