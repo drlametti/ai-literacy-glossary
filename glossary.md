@@ -155,7 +155,7 @@ GPT stands for Generative Pre-trained Transformer—it generates text, it was pr
 
 - id: `hallucination`
 - group: `human`
-- connects: `cognitive-surrender`, `information-literacy`, `large-language-model`, `metacognition`
+- connects: `cognitive-surrender`, `information-literacy`, `large-language-model`, `metacognition`, `probabilistic-deterministic`
 
 Hallucination refers to a large language model confidently stating something as true that is factually incorrect. Accepting hallucinations as facts may reflect cognitive surrender.
 
@@ -211,9 +211,9 @@ Neural networks are computer programs that learn from training data using machin
 
 - id: `probabilistic-deterministic`
 - group: `technical`
-- connects: `large-language-model`
+- connects: `hallucination`, `large-language-model`
 
-Probabilistic versus Deterministic: Unlike a calculator, which always produces predictable (deterministic) output based on what you enter, the output of large language models is probabilistic, varying between interactions.
+Probabilistic versus Deterministic: Unlike a calculator, which always produces predictable (deterministic) output based on what you enter, the output of large language models is probabilistic, varying between interactions. Because a model generates a likely continuation rather than checking a fact, this variation means it can answer correctly one time and produce a hallucination the next.
 
 ### Prompt
 

@@ -141,7 +141,7 @@
       "id": "probabilistic-deterministic",
       "name": "Probabilistic / Deterministic",
       "group": "technical",
-      "definition": "Probabilistic versus Deterministic: Unlike a calculator, which always produces predictable (deterministic) output based on what you enter, the output of large language models is probabilistic, varying between interactions."
+      "definition": "Probabilistic versus Deterministic: Unlike a calculator, which always produces predictable (deterministic) output based on what you enter, the output of large language models is probabilistic, varying between interactions. Because a model generates a likely continuation rather than checking a fact, this variation means it can answer correctly one time and produce a hallucination the next."
     },
     {
       "id": "prompt",
@@ -206,6 +206,7 @@
     ["hallucination", "information-literacy"],
     ["hallucination", "large-language-model"],
     ["hallucination", "metacognition"],
+    ["hallucination", "probabilistic-deterministic"],
     ["information-literacy", "large-language-model"],
     ["large-language-model", "llm-sycophancy"],
     ["large-language-model", "metacognition"],
