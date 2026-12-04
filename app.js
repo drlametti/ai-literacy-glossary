@@ -45,6 +45,9 @@
   var svg, gRoot, linkSel, nodeSel, simulation, zoom;
   var width = 0, height = 0;
   var panMoved = false;
+  var hasFitted = false;          // frame the map once the first layout settles
+  var FIT_MAX_SCALE = 1.6;        // don't blow the map up when it settles small
+  var LINK_CURVE = 1.8;           // arc radius as a multiple of the link length
 
   /* ---- helpers ------------------------------------------------------- */
 
@@ -350,9 +353,9 @@
 
     linkSel = gRoot.append("g")
       .attr("class", "links")
-      .selectAll("line")
+      .selectAll("path")
       .data(links)
-      .join("line")
+      .join("path")
       .attr("class", "link");
 
     nodeSel = gRoot.append("g")
@@ -420,7 +423,14 @@
       .force("collide", d3.forceCollide().radius(function (d) { return d.r + 22; }))
       .force("x", d3.forceX(width / 2).strength(0.03))
       .force("y", d3.forceY(height / 2).strength(0.05))
-      .on("tick", tick);
+      .on("tick", tick)
+      .on("end", function () {
+        // Only the first settle, and after Reset view. Re-framing every time a
+        // drag finishes would yank the map around while you are reading it.
+        if (hasFitted) return;
+        hasFitted = true;
+        fitToView(700);
+      });
 
     // The graph box also changes size when the detail panel opens or closes,
     // which fires no window resize event — observe the element itself.
@@ -444,6 +454,16 @@
     return true;
   }
 
+  // A shallow arc rather than a straight line: where many links converge on one
+  // node they separate instead of stacking into a solid fan.
+  function linkPath(d) {
+    var sx = d.source.x, sy = d.source.y, tx = d.target.x, ty = d.target.y;
+    var dx = tx - sx, dy = ty - sy;
+    var r = Math.sqrt(dx * dx + dy * dy) * LINK_CURVE;
+    if (!r) return "M" + sx + "," + sy + "L" + tx + "," + ty;
+    return "M" + sx + "," + sy + "A" + r + "," + r + " 0 0,1 " + tx + "," + ty;
+  }
+
   function tick() {
     // Keep nodes inside the frame so labels stay readable at the default view.
     nodes.forEach(function (d) {
@@ -452,11 +472,7 @@
       d.y = Math.max(m, Math.min(height - m, d.y));
     });
 
-    linkSel
-      .attr("x1", function (d) { return d.source.x; })
-      .attr("y1", function (d) { return d.source.y; })
-      .attr("x2", function (d) { return d.target.x; })
-      .attr("y2", function (d) { return d.target.y; });
+    linkSel.attr("d", linkPath);
 
     nodeSel.attr("transform", function (d) {
       return "translate(" + d.x + "," + d.y + ")";
@@ -592,6 +608,37 @@
     if (location.hash && history.replaceState) {
       history.replaceState(null, "", location.pathname + location.search);
     }
+  }
+
+  // Frame every node in the box. Labels stick out to one side of their node,
+  // so they are included in the extent, otherwise edge labels get clipped.
+  function fitToView(duration) {
+    if (!svg || !zoom || !nodes.length) return;
+    syncSize();
+
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    nodes.forEach(function (d) {
+      if (typeof d.x !== "number") return;
+      var label = d.r + 4 + d.labelW;
+      var left = d.flip ? d.x - label : d.x - d.r;
+      var right = d.flip ? d.x + d.r : d.x + label;
+      var half = Math.max(d.r, 8);
+      if (left < x0) x0 = left;
+      if (right > x1) x1 = right;
+      if (d.y - half < y0) y0 = d.y - half;
+      if (d.y + half > y1) y1 = d.y + half;
+    });
+    if (!isFinite(x0)) return;
+
+    var pad = 14;
+    var k = Math.min(width / (x1 - x0 + pad * 2), height / (y1 - y0 + pad * 2));
+    k = Math.max(0.3, Math.min(FIT_MAX_SCALE, k));
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+
+    svg.transition().duration(duration == null ? 600 : duration).call(
+      zoom.transform,
+      d3.zoomIdentity.translate(width / 2 - k * cx, height / 2 - k * cy).scale(k)
+    );
   }
 
   // Pan (without changing zoom) so the node sits in the middle of the view.
@@ -763,6 +810,7 @@
     // along with the zoom, so every node is back at full strength.
     hoverId = null;
     clearSelection();
+    hasFitted = false;            // let it re-frame once it settles again
     simulation.alpha(0.3).restart();
   });
 
