@@ -75,7 +75,7 @@ Anthropomorphism is the tendency to attribute human characteristics—thoughts, 
 
 - id: `artificial-intelligence`
 - group: `technical`
-- connects: `gpt`, `large-language-model`, `machine-learning`
+- connects: `gpt`, `large-language-model`, `machine-learning`, `recursive-self-improvement`
 
 Artificial Intelligence (AI) is any computer program that mimics some aspect of intelligent human behaviour. Self-driving cars, computer chess programs, and large language models like GPT are all examples of AI systems. Many AI systems are built using machine learning.
 
@@ -227,7 +227,7 @@ Prompt refers to the spoken or written command you give a large language model, 
 
 - id: `recursive-self-improvement`
 - group: `societal`
-- connects: `ai-agent`
+- connects: `ai-agent`, `artificial-intelligence`
 
 Recursive self-improvement (RSI) is a theoretical process in which an AI system builds a more capable successor, with each successor getting better at this process. Because the improvements feed back into the creation of even better AI (i.e., they are recursive), some researchers argue it could lead to a rapid increase in the capabilities of AI systems. To date, some AI Agents write code to help build better AI, but autonomous recursive self-improvement has not been demonstrated.
 

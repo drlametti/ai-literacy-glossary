@@ -187,6 +187,7 @@
     ["artificial-intelligence", "gpt"],
     ["artificial-intelligence", "large-language-model"],
     ["artificial-intelligence", "machine-learning"],
+    ["artificial-intelligence", "recursive-self-improvement"],
     ["chain-of-thought", "large-language-model"],
     ["chatbot", "data-privacy"],
     ["chatbot", "feedback-loop"],
