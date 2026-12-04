@@ -48,16 +48,21 @@ plain Markdown, and its own header explains the format. When you are done, run:
 python3 tools/glossary.py to-json
 ```
 
-That regenerates [`data/glossary.json`](data/glossary.json), which is what the site actually
-loads. Commit both files and push.
+That regenerates [`data/glossary.json`](data/glossary.json), which is what the site loads at
+runtime, and refreshes two generated blocks inside `index.html`: a plain copy of every term and
+definition, and a `DefinedTermSet` JSON-LD block. Those exist so the glossary is readable
+without JavaScript and visible to search engines, which otherwise receive an almost empty page.
+Commit all three files and push.
 
 The converter refuses to write anything if it finds a problem — a group that is not in the
 Groups table, a connection pointing at an id that does not exist, a duplicate id, a term with
 no definition — and names each one, so a slip in the Markdown cannot reach the live site. To
 check without writing, use `python3 tools/glossary.py check`.
 
-`data/glossary.json` is generated. Editing it by hand works, but the next conversion will
-overwrite your changes, so prefer the Markdown. If the JSON ever gets ahead, rebuild the
+`data/glossary.json` and the marked blocks in `index.html` are generated. Editing them by hand
+works, but the next conversion will overwrite your changes, so prefer the Markdown. Nothing
+outside the `<!-- generated:... -->` markers in `index.html` is touched, so the rest of the page
+is yours to edit normally. If the JSON ever gets ahead, rebuild the
 Markdown from it with `python3 tools/glossary.py to-markdown`.
 
 The rest of this section describes the JSON directly, which is still worth knowing since it is

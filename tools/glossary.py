@@ -19,6 +19,11 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MD_PATH = ROOT / "glossary.md"
 JSON_PATH = ROOT / "data" / "glossary.json"
+INDEX_PATH = ROOT / "index.html"
+
+# Where the site is published. Used for the JSON-LD identifiers; change it here
+# if the map ever moves to another address.
+SITE_URL = "https://drlametti.github.io/ai-literacy-glossary/"
 
 PREAMBLE = """# Critical AI Literacy — Glossary source
 
@@ -200,6 +205,84 @@ def dump_markdown(data):
     return "".join(parts)
 
 
+# --------------------------------------------------------------------------
+# data -> index.html
+# --------------------------------------------------------------------------
+# The page builds its term list in JavaScript, which means a crawler that does
+# not run scripts sees an empty document. These two blocks put the same content
+# in the HTML itself, so the glossary is readable without JavaScript and
+# legible to search engines. The JS still rebuilds the list at runtime from the
+# JSON, so the JSON remains the source of truth for the live page.
+
+def esc(text):
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def render_terms_html(data):
+    out = ["\n"]
+    for term in sorted(data["terms"], key=lambda t: t["name"].lower()):
+        group = data["groups"].get(term["group"], {})
+        # No colour chip here: an inline style attribute is blocked by the
+        # page's Content-Security-Policy. The chip is decorative and
+        # aria-hidden anyway, the group is named in text beside it, and the
+        # script adds the coloured chip at runtime via the CSSOM, which the
+        # policy does allow.
+        out.append(
+            '      <dt id="term-%s"><span>%s</span>'
+            '<span class="group-name">(%s)</span></dt>\n'
+            % (esc(term["id"]), esc(term["name"]),
+               esc(group.get("label", term["group"])))
+        )
+        out.append("      <dd>%s</dd>\n" % esc(term["definition"]))
+    out.append("    ")
+    return "".join(out)
+
+
+def render_jsonld(data):
+    terms = []
+    for term in sorted(data["terms"], key=lambda t: t["name"].lower()):
+        terms.append(collections.OrderedDict([
+            ("@type", "DefinedTerm"),
+            ("@id", SITE_URL + "#" + term["id"]),
+            ("name", term["name"]),
+            ("description", term["definition"]),
+            ("termCode", term["id"]),
+            ("inDefinedTermSet", SITE_URL + "#glossary"),
+        ]))
+    doc = collections.OrderedDict([
+        ("@context", "https://schema.org"),
+        ("@type", "DefinedTermSet"),
+        ("@id", SITE_URL + "#glossary"),
+        ("name", "Critical AI Literacy: Terminology Map"),
+        ("description", "A glossary of key terms from AI for Everyone: "
+                        "Critical AI Literacy, Acadia University."),
+        ("url", SITE_URL),
+        ("inLanguage", "en"),
+        ("hasDefinedTerm", terms),
+    ])
+    body = json.dumps(doc, indent=2, ensure_ascii=False)
+    # "</" inside a script element would end it early; nothing in the glossary
+    # contains one today, but escaping it costs nothing.
+    body = body.replace("</", "<\\/")
+    return ('\n<script type="application/ld+json">\n%s\n</script>\n' % body)
+
+
+def fill_block(html, name, content):
+    start, end = "<!-- generated:%s -->" % name, "<!-- /generated:%s -->" % name
+    i, j = html.find(start), html.find(end)
+    if i < 0 or j < 0:
+        raise SystemExit("index.html is missing the %s markers" % name)
+    return html[:i + len(start)] + content + html[j:]
+
+
+def build_index(data):
+    html = INDEX_PATH.read_text()
+    html = fill_block(html, "terms", render_terms_html(data))
+    html = fill_block(html, "jsonld", render_jsonld(data))
+    return html
+
+
 def load_json():
     return json.loads(JSON_PATH.read_text(), object_pairs_hook=collections.OrderedDict)
 
@@ -229,18 +312,25 @@ def main():
 
     new = dump_json(data)
 
+    index_html = build_index(data)
+
     if command == "check":
-        current = JSON_PATH.read_text()
-        if new == current:
-            print("glossary.md and data/glossary.json agree "
-                  "(%d terms, %d connections)."
-                  % (len(data["terms"]), len(data["links"])))
-            return 0
-        print("glossary.md would change data/glossary.json.")
-        return 1
+        stale = []
+        if new != JSON_PATH.read_text():
+            stale.append("data/glossary.json")
+        if index_html != INDEX_PATH.read_text():
+            stale.append("index.html (pre-rendered terms / JSON-LD)")
+        if stale:
+            print("Out of date with glossary.md: " + ", ".join(stale))
+            return 1
+        print("glossary.md, data/glossary.json and index.html agree "
+              "(%d terms, %d connections)."
+              % (len(data["terms"]), len(data["links"])))
+        return 0
 
     JSON_PATH.write_text(new)
-    print("Wrote %s — %d terms, %d connections."
+    INDEX_PATH.write_text(index_html)
+    print("Wrote %s and index.html — %d terms, %d connections."
           % (JSON_PATH.relative_to(ROOT), len(data["terms"]), len(data["links"])))
     return 0
 
