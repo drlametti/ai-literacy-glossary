@@ -15,7 +15,7 @@
       "id": "ai-bias",
       "name": "AI Bias",
       "group": "societal",
-      "definition": "AI Bias is when large language models or AI systems produce responses that treat some groups unfairly, usually because the data the model or AI system was trained on reflects a similar bias."
+      "definition": "AI Bias is when large language models or AI systems produce responses that treat some groups unfairly, usually because the data the model or AI system was trained on reflects a similar bias. Because machine learning systems learn patterns from data rather than following rules written by a person, a bias in the data becomes a bias in the system."
     },
     {
       "id": "ai-energy-use",
@@ -173,6 +173,7 @@
     ["ai-agent", "large-language-model"],
     ["ai-agent", "recursive-self-improvement"],
     ["ai-bias", "large-language-model"],
+    ["ai-bias", "machine-learning"],
     ["ai-energy-use", "chain-of-thought"],
     ["ai-energy-use", "chatbot"],
     ["ai-energy-use", "prompt"],

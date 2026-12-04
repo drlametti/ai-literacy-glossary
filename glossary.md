@@ -43,9 +43,9 @@ An AI agent is a computer program that combines large language models, chain of 
 
 - id: `ai-bias`
 - group: `societal`
-- connects: `large-language-model`
+- connects: `large-language-model`, `machine-learning`
 
-AI Bias is when large language models or AI systems produce responses that treat some groups unfairly, usually because the data the model or AI system was trained on reflects a similar bias.
+AI Bias is when large language models or AI systems produce responses that treat some groups unfairly, usually because the data the model or AI system was trained on reflects a similar bias. Because machine learning systems learn patterns from data rather than following rules written by a person, a bias in the data becomes a bias in the system.
 
 ### AI Energy Use
 
@@ -187,7 +187,7 @@ LLM Sycophancy (pronounced like SIK-uh-fuhn-see) is the tendency for large langu
 
 - id: `machine-learning`
 - group: `technical`
-- connects: `artificial-intelligence`, `neural-network`, `reinforcement-learning`
+- connects: `ai-bias`, `artificial-intelligence`, `neural-network`, `reinforcement-learning`
 
 Machine learning is a branch of computer science where a system learns patterns from data rather than being programmed to follow explicit rules. These patterns allow the system to make predictions about new data. For example, a system can recognize pictures of cats because it's learned patterns in images associated with the presence of cats. Many contemporary machine learning approaches use neural networks.
 
