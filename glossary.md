@@ -91,7 +91,7 @@ Chain of thought (CoT) is a process by which large language models solve problem
 
 - id: `chatbot`
 - group: `technical`
-- connects: `ai-energy-use`, `ai-psychosis`, `data-privacy`, `feedback-loop`, `large-language-model`
+- connects: `ai-energy-use`, `ai-psychosis`, `data-privacy`, `feedback-loop`, `large-language-model`, `prompt`
 
 Chatbots are software systems that exchange natural language messages with users in conversational turns. Early chatbots like Eliza produced preprogrammed or rule-based responses. Since the release of ChatGPT in 2022, many chatbots use large language models to produce responses on the fly.
 
@@ -219,9 +219,9 @@ Probabilistic versus Deterministic: Unlike a calculator, which always produces p
 
 - id: `prompt`
 - group: `technical`
-- connects: `ai-energy-use`, `large-language-model`
+- connects: `ai-energy-use`, `chatbot`, `large-language-model`
 
-Prompt refers to the spoken or written command you give a large language model or AI system to get a response.
+Prompt refers to the spoken or written command you give a large language model, chatbot, or AI system to get a response.
 
 ### Recursive Self-improvement
 

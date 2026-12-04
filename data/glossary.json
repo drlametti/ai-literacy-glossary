@@ -147,7 +147,7 @@
       "id": "prompt",
       "name": "Prompt",
       "group": "technical",
-      "definition": "Prompt refers to the spoken or written command you give a large language model or AI system to get a response."
+      "definition": "Prompt refers to the spoken or written command you give a large language model, chatbot, or AI system to get a response."
     },
     {
       "id": "recursive-self-improvement",
@@ -191,6 +191,7 @@
     ["chatbot", "data-privacy"],
     ["chatbot", "feedback-loop"],
     ["chatbot", "large-language-model"],
+    ["chatbot", "prompt"],
     ["cognitive-debt", "cognitive-surrender"],
     ["cognitive-debt", "large-language-model"],
     ["cognitive-surrender", "hallucination"],
