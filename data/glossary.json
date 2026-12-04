@@ -69,7 +69,7 @@
       "id": "data-centre",
       "name": "Data Centre",
       "group": "societal",
-      "definition": "A data centre is a large building filled with computers that store data and run software, including AI systems. Most AI energy use happens in data centres: training and running AI models takes an enormous amount of computing, which consumes electricity, and the computers also need large amounts of water for cooling. Where a data centre is located determines which country's laws apply to the data inside it, which is why it matters for both data residency and data sovereignty."
+      "definition": "A data centre is a large building filled with computers that store data and run software, including AI systems. Most AI energy use happens in data centres: training and running AI uses a huge amount of power. Running AI also produces heat, and so the computers in data centres use large amounts of water for cooling. Data centres can contribute to both data residency and data sovereignty. Where a data centre is located typically determines which country's laws apply to the data inside (see Data Residency for the exception)."
     },
     {
       "id": "data-privacy",
