@@ -120,7 +120,7 @@ Cognitive Surrender refers to an uncritical reliance on large language models—
 
 - id: `context-window`
 - group: `technical`
-- connects: `large-language-model`, `token`
+- connects: `hallucination`, `large-language-model`, `token`
 
 The context window is the maximum amount of text, measured in tokens, that a large language model can use to produce a response, in addition to what it learned during training. The text in the window (often called the "context") includes the instructions set by the AI company, what the user has typed into the current chat, the responses produced by the model, and documents shared in the chat. Early models had context windows of only a few thousand tokens, while some current models accept a million or more tokens.
 
@@ -179,7 +179,7 @@ GPT stands for Generative Pre-trained Transformer—it generates text, it was pr
 
 - id: `hallucination`
 - group: `human`
-- connects: `cognitive-surrender`, `information-literacy`, `large-language-model`, `metacognition`, `probabilistic-deterministic`
+- connects: `cognitive-surrender`, `context-window`, `information-literacy`, `large-language-model`, `metacognition`, `probabilistic-deterministic`
 
 Hallucination refers to a large language model confidently stating something as true that is factually incorrect. Accepting hallucinations as facts may reflect cognitive surrender.
 

@@ -252,6 +252,7 @@
     ["cognitive-surrender", "hallucination"],
     ["cognitive-surrender", "information-literacy"],
     ["cognitive-surrender", "large-language-model"],
+    ["context-window", "hallucination"],
     ["context-window", "large-language-model"],
     ["context-window", "token"],
     ["data-centre", "data-residency"],
