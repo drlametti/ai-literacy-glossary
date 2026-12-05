@@ -91,6 +91,12 @@
       }
     },
     {
+      "id": "context-window",
+      "name": "Context Window",
+      "group": "technical",
+      "definition": "The context window is the maximum amount of text, measured in tokens, that a large language model can use to produce a response, in addition to what it learned during training. The text in the window (often called the \"context\") includes the instructions set by the AI company, what the user has typed into the current chat, the responses produced by the model, and documents shared in the chat. Early models had context windows of only a few thousand tokens, while some current models accept a million or more tokens.\n\nMost large language models do not store information outside of the context window. Ask one to think of a secret word for a game of hangman and it can't (although it might hallucinate a response and say that it has thought of a secret word). Its answers to your guesses are generated one at a time to fit the chat so far—not checked against a hidden word. In contrast, humans can think of a hidden word and store it in working memory."
+    },
+    {
       "id": "data-centre",
       "name": "Data Centre",
       "group": "societal",
@@ -246,6 +252,8 @@
     ["cognitive-surrender", "hallucination"],
     ["cognitive-surrender", "information-literacy"],
     ["cognitive-surrender", "large-language-model"],
+    ["context-window", "large-language-model"],
+    ["context-window", "token"],
     ["data-centre", "data-residency"],
     ["data-centre", "data-sovereignty"],
     ["data-privacy", "data-residency"],

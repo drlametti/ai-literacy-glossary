@@ -104,9 +104,17 @@ def parse_markdown(text):
             reading_fields = False
             body.append(line)
 
-        # Join wrapped lines back into a single paragraph.
-        definition = " ".join(l.strip() for l in body if l.strip())
-        definition = re.sub(r"\s{2,}", " ", definition).strip()
+        # Join wrapped lines into paragraphs; a blank line starts a new one.
+        paragraphs, current = [], []
+        for line in body:
+            if line.strip():
+                current.append(line.strip())
+            elif current:
+                paragraphs.append(" ".join(current)); current = []
+        if current:
+            paragraphs.append(" ".join(current))
+        definition = "\n\n".join(re.sub(r"\s{2,}", " ", p).strip()
+                                  for p in paragraphs).strip()
 
         term_id = clean(fields.get("id", ""))
         term = collections.OrderedDict([
@@ -230,7 +238,7 @@ def dump_markdown(data):
             if src.get("publisher"):
                 line += " \u2014 " + src["publisher"]
             parts.append("- source: %s\n" % line)
-        parts.append("\n%s\n" % term["definition"])
+        parts.append("\n%s\n" % term["definition"])   # blank lines survive as-is
     return "".join(parts)
 
 
@@ -263,15 +271,15 @@ def render_terms_html(data):
             % (esc(term["id"]), esc(term["name"]),
                esc(group.get("label", term["group"])))
         )
+        body = "".join("<p>%s</p>" % esc(par)
+                       for par in term["definition"].split("\n\n"))
         src = term.get("source")
         if src and "url" in src:
-            cite = ('<span class="source">Key source: <a href="%s" target="_blank" '
-                    'rel="noopener">%s</a>%s</span>'
-                    % (esc(src["url"]), esc(src["title"]),
-                       (". " + esc(src["publisher"])) if src.get("publisher") else ""))
-            out.append("      <dd>%s <%s</dd>\n" % (esc(term["definition"]), cite[1:]))
-        else:
-            out.append("      <dd>%s</dd>\n" % esc(term["definition"]))
+            body += ('<p class="source">Key source: <a href="%s" target="_blank" '
+                     'rel="noopener">%s</a>%s</p>'
+                     % (esc(src["url"]), esc(src["title"]),
+                        (". " + esc(src["publisher"])) if src.get("publisher") else ""))
+        out.append("      <dd>%s</dd>\n" % body)
     out.append("    ")
     return "".join(out)
 
@@ -283,7 +291,7 @@ def render_jsonld(data):
             ("@type", "DefinedTerm"),
             ("@id", SITE_URL + "#" + term["id"]),
             ("name", term["name"]),
-            ("description", term["definition"]),
+            ("description", term["definition"].replace("\n\n", " ")),
             ("termCode", term["id"]),
             ("inDefinedTermSet", SITE_URL + "#glossary"),
         ]))

@@ -116,6 +116,16 @@ Cognitive Debt refers to deficits in learning, memory, and decision-making resul
 
 Cognitive Surrender refers to an uncritical reliance on large language models—in particular, accepting their output as fact without reviewing or critiquing it. Cognitive surrender may result in cognitive debt.
 
+### Context Window
+
+- id: `context-window`
+- group: `technical`
+- connects: `large-language-model`, `token`
+
+The context window is the maximum amount of text, measured in tokens, that a large language model can use to produce a response, in addition to what it learned during training. The text in the window (often called the "context") includes the instructions set by the AI company, what the user has typed into the current chat, the responses produced by the model, and documents shared in the chat. Early models had context windows of only a few thousand tokens, while some current models accept a million or more tokens.
+
+Most large language models do not store information outside of the context window. Ask one to think of a secret word for a game of hangman and it can't (although it might hallucinate a response and say that it has thought of a secret word). Its answers to your guesses are generated one at a time to fit the chat so far—not checked against a hidden word. In contrast, humans can think of a hidden word and store it in working memory.
+
 ### Data Centre
 
 - id: `data-centre`
@@ -185,7 +195,7 @@ Information Literacy is the ability to find, evaluate, understand, and use infor
 
 - id: `large-language-model`
 - group: `technical`
-- connects: `ai-agent`, `ai-bias`, `anthropomorphism`, `artificial-intelligence`, `chain-of-thought`, `chatbot`, `cognitive-debt`, `cognitive-surrender`, `gpt`, `hallucination`, `information-literacy`, `llm-sycophancy`, `metacognition`, `neural-network`, `probabilistic-deterministic`, `prompt`, `reinforcement-learning`, `token`, `transformers`
+- connects: `ai-agent`, `ai-bias`, `anthropomorphism`, `artificial-intelligence`, `chain-of-thought`, `chatbot`, `cognitive-debt`, `cognitive-surrender`, `context-window`, `gpt`, `hallucination`, `information-literacy`, `llm-sycophancy`, `metacognition`, `neural-network`, `probabilistic-deterministic`, `prompt`, `reinforcement-learning`, `token`, `transformers`
 
 Large Language Models (LLMs) are computer programs (specifically, transformers) trained on huge amounts of online text to produce language in response to language. ChatGPT, Claude, and Gemini are systems that allow users to interact with large language models.
 
@@ -257,7 +267,7 @@ Reinforcement learning is a machine learning method in which an AI system learns
 
 - id: `token`
 - group: `technical`
-- connects: `gpt`, `large-language-model`
+- connects: `context-window`, `gpt`, `large-language-model`
 
 A token is the basic unit of text that a large language model like GPT is trained on and generates. Before a model can work with text, the text is split into tokens. Tokens may be whole words, parts of words, single characters, or punctuation marks. Common words like "cat" are usually one token, while long words are split into multiple tokens. For example, "unbelievable" might be split into "un," "believ" and "able." Because large language models work with tokens instead of letters, they do not directly see the letter-by-letter spelling of words. This is why large language models have often struggled to count the letters in a word (e.g., "How many r's in strawberry?").
 

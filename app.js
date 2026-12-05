@@ -246,8 +246,16 @@
     linkPattern = new RegExp("\\b(?:" + parts.join("|") + ")\\b", "gi");
   }
 
-  // Returns HTML for a definition, with mentions of other terms as buttons.
+  // Returns HTML for a definition: one <p> per paragraph, with mentions of
+  // other terms as buttons.
   function linkifyDefinition(term) {
+    return term.definition.split("\n\n").map(function (par) {
+      return "<p>" + linkifyParagraph(par, term.id) + "</p>";
+    }).join("");
+  }
+
+  function linkifyParagraph(paragraph, selfId) {
+    var term = { definition: paragraph, id: selfId };
     var html = escapeHtml(term.definition);
     if (!linkPattern) return html;
     linkPattern.lastIndex = 0;
@@ -302,9 +310,13 @@
         dt.appendChild(groupSpan);
 
         var dd = document.createElement("dd");
-        dd.textContent = t.definition;
+        t.definition.split("\n\n").forEach(function (par) {
+          var para = document.createElement("p");
+          para.textContent = par;
+          dd.appendChild(para);
+        });
         if (t.source && t.source.url) {
-          var cite = document.createElement("span");
+          var cite = document.createElement("p");
           cite.className = "source";
           cite.appendChild(document.createTextNode("Key source: "));
           var link = document.createElement("a");

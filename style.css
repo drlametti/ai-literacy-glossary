@@ -300,6 +300,11 @@ button:hover { border-color: var(--fg-muted); }
 }
 
 .definition { margin: 0 0 1rem; font-size: 0.9375rem; }
+.definition p { margin: 0 0 0.7rem; }
+.definition p:last-child { margin-bottom: 0; }
+
+.all-terms dd p { margin: 0 0 0.5rem; }
+.all-terms dd p:last-child { margin-bottom: 0; }
 
 .source {
   margin: -0.5rem 0 1rem;
