@@ -242,6 +242,14 @@
     },
     {
       "@type": "DefinedTerm",
+      "@id": "https://drlametti.github.io/ai-literacy-glossary/#token",
+      "name": "Token",
+      "description": "A token is the basic unit of text that a large language model like GPT is trained on and generates. Before a model can work with text, the text is split into tokens. Tokens may be whole words, parts of words, single characters, or punctuation marks. Common words like \"cat\" are usually one token, while long words are split into multiple tokens. For example, \"unbelievable\" might be split into \"un,\" \"believ\" and \"able.\" Because large language models work with tokens instead of letters, they do not directly see the letter-by-letter spelling of words. This is why large language models have often struggled to count the letters in a word (e.g., \"How many r's in strawberry?\").",
+      "termCode": "token",
+      "inDefinedTermSet": "https://drlametti.github.io/ai-literacy-glossary/#glossary"
+    },
+    {
+      "@type": "DefinedTerm",
       "@id": "https://drlametti.github.io/ai-literacy-glossary/#transformers",
       "name": "Transformers",
       "description": "Transformers are the type of neural network that large language models are built from. Transformers excel at keeping track of context in language—for example, the plot and characters of a story. This allows them to produce long paragraphs of contextually correct language.",
@@ -351,6 +359,8 @@
       <dd>Recursive self-improvement (RSI) is a theoretical process in which an AI system builds a more capable successor, with each successor getting better at this process. Because the improvements feed back into the creation of even better AI (i.e., they are recursive), some researchers argue it could lead to a rapid increase in the capabilities of AI systems. To date, some AI Agents write code to help build better AI, but autonomous recursive self-improvement has not been demonstrated.</dd>
       <dt id="term-reinforcement-learning"><span>Reinforcement Learning</span><span class="group-name">(How AI works)</span></dt>
       <dd>Reinforcement learning is a machine learning method in which an AI system learns by trial and error. The AI system produces an output, receives a reward signal indicating how good that output was, and adjusts its behaviour to make outputs that receive high rewards more likely in the future. For large language models, the reward often comes from human raters who provide feedback that tells the system how good or bad the response was. This is called reinforcement learning from human feedback (RLHF).</dd>
+      <dt id="term-token"><span>Token</span><span class="group-name">(How AI works)</span></dt>
+      <dd>A token is the basic unit of text that a large language model like GPT is trained on and generates. Before a model can work with text, the text is split into tokens. Tokens may be whole words, parts of words, single characters, or punctuation marks. Common words like &quot;cat&quot; are usually one token, while long words are split into multiple tokens. For example, &quot;unbelievable&quot; might be split into &quot;un,&quot; &quot;believ&quot; and &quot;able.&quot; Because large language models work with tokens instead of letters, they do not directly see the letter-by-letter spelling of words. This is why large language models have often struggled to count the letters in a word (e.g., &quot;How many r's in strawberry?&quot;).</dd>
       <dt id="term-transformers"><span>Transformers</span><span class="group-name">(How AI works)</span></dt>
       <dd>Transformers are the type of neural network that large language models are built from. Transformers excel at keeping track of context in language—for example, the plot and characters of a story. This allows them to produce long paragraphs of contextually correct language. <span class="source">Key source: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention is all you need</a>. arXiv</span></dd>
     <!-- /generated:terms --></dl>

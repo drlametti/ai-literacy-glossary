@@ -161,7 +161,7 @@ In the context of human-AI interaction, a feedback loop can occur when a chatbot
 
 - id: `gpt`
 - group: `technical`
-- connects: `artificial-intelligence`, `large-language-model`, `transformers`
+- connects: `artificial-intelligence`, `large-language-model`, `token`, `transformers`
 
 GPT stands for Generative Pre-trained Transformer—it generates text, it was pre-trained on a huge amount of text from the internet, and it is built on a design called a transformer. ChatGPT is a user interface that allows people to interact with OpenAI's latest GPT-based AI language model.
 
@@ -185,7 +185,7 @@ Information Literacy is the ability to find, evaluate, understand, and use infor
 
 - id: `large-language-model`
 - group: `technical`
-- connects: `ai-agent`, `ai-bias`, `anthropomorphism`, `artificial-intelligence`, `chain-of-thought`, `chatbot`, `cognitive-debt`, `cognitive-surrender`, `gpt`, `hallucination`, `information-literacy`, `llm-sycophancy`, `metacognition`, `neural-network`, `probabilistic-deterministic`, `prompt`, `reinforcement-learning`, `transformers`
+- connects: `ai-agent`, `ai-bias`, `anthropomorphism`, `artificial-intelligence`, `chain-of-thought`, `chatbot`, `cognitive-debt`, `cognitive-surrender`, `gpt`, `hallucination`, `information-literacy`, `llm-sycophancy`, `metacognition`, `neural-network`, `probabilistic-deterministic`, `prompt`, `reinforcement-learning`, `token`, `transformers`
 
 Large Language Models (LLMs) are computer programs (specifically, transformers) trained on huge amounts of online text to produce language in response to language. ChatGPT, Claude, and Gemini are systems that allow users to interact with large language models.
 
@@ -252,6 +252,14 @@ Recursive self-improvement (RSI) is a theoretical process in which an AI system 
 - connects: `large-language-model`, `llm-sycophancy`, `machine-learning`
 
 Reinforcement learning is a machine learning method in which an AI system learns by trial and error. The AI system produces an output, receives a reward signal indicating how good that output was, and adjusts its behaviour to make outputs that receive high rewards more likely in the future. For large language models, the reward often comes from human raters who provide feedback that tells the system how good or bad the response was. This is called reinforcement learning from human feedback (RLHF).
+
+### Token
+
+- id: `token`
+- group: `technical`
+- connects: `gpt`, `large-language-model`
+
+A token is the basic unit of text that a large language model like GPT is trained on and generates. Before a model can work with text, the text is split into tokens. Tokens may be whole words, parts of words, single characters, or punctuation marks. Common words like "cat" are usually one token, while long words are split into multiple tokens. For example, "unbelievable" might be split into "un," "believ" and "able." Because large language models work with tokens instead of letters, they do not directly see the letter-by-letter spelling of words. This is why large language models have often struggled to count the letters in a word (e.g., "How many r's in strawberry?").
 
 ### Transformers
 

@@ -198,6 +198,12 @@
       "definition": "Reinforcement learning is a machine learning method in which an AI system learns by trial and error. The AI system produces an output, receives a reward signal indicating how good that output was, and adjusts its behaviour to make outputs that receive high rewards more likely in the future. For large language models, the reward often comes from human raters who provide feedback that tells the system how good or bad the response was. This is called reinforcement learning from human feedback (RLHF)."
     },
     {
+      "id": "token",
+      "name": "Token",
+      "group": "technical",
+      "definition": "A token is the basic unit of text that a large language model like GPT is trained on and generates. Before a model can work with text, the text is split into tokens. Tokens may be whole words, parts of words, single characters, or punctuation marks. Common words like \"cat\" are usually one token, while long words are split into multiple tokens. For example, \"unbelievable\" might be split into \"un,\" \"believ\" and \"able.\" Because large language models work with tokens instead of letters, they do not directly see the letter-by-letter spelling of words. This is why large language models have often struggled to count the letters in a word (e.g., \"How many r's in strawberry?\")."
+    },
+    {
       "id": "transformers",
       "name": "Transformers",
       "group": "technical",
@@ -247,6 +253,7 @@
     ["data-residency", "data-sovereignty"],
     ["feedback-loop", "llm-sycophancy"],
     ["gpt", "large-language-model"],
+    ["gpt", "token"],
     ["gpt", "transformers"],
     ["hallucination", "information-literacy"],
     ["hallucination", "large-language-model"],
@@ -259,6 +266,7 @@
     ["large-language-model", "probabilistic-deterministic"],
     ["large-language-model", "prompt"],
     ["large-language-model", "reinforcement-learning"],
+    ["large-language-model", "token"],
     ["large-language-model", "transformers"],
     ["llm-sycophancy", "reinforcement-learning"],
     ["machine-learning", "neural-network"],
